@@ -1,0 +1,10 @@
+{
+  "upstream": "recloudstream/extensions",
+  "branch": "builds",
+  "enabled": [
+    "DailymotionProvider",
+    "InternetArchiveProvider",
+    "TwitchProvider",
+    "YoutubeProvider"
+  ]
+}

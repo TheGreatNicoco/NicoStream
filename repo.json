@@ -1,0 +1,8 @@
+{
+  "name": "NicoStream",
+  "description": "Catalogue personnel — extensions sélectionnées et vérifiées",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/TheGreatNicoco/NicoStream/main/plugins.json"
+  ]
+}
