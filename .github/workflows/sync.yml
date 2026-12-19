@@ -1,0 +1,39 @@
+name: Vérification et mise à jour des extensions
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 6 * * *'
+  push:
+    paths:
+      - 'sources.json'
+      - 'repo.json'
+      - 'sync_plugins.py'
+      - 'test_sync.py'
+      - '.github/workflows/sync.yml'
+
+concurrency:
+  group: nicostream-catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Tests unitaires
+        run: python3 -m unittest -v test_sync
+      - name: Vérifier et synchroniser le catalogue
+        run: python3 sync_plugins.py
+      - name: Publier si modifié
+        run: |
+          if ! git diff --quiet -- plugins.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- plugins.json
+            git commit -m "Update verified extension manifest"
+            git push
+          fi
